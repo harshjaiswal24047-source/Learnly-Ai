@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learnly AI | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <h2 class="brand">🎓 Learnly <span>AI</span></h2>
+            <p class="sidebar-label">LEARNING SPACE</p>
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-link active">Dashboard</a>
+                <a href="subjects.html" class="nav-link">Subject Analysis</a>
+                <a href="study.html" class="nav-link">Study Planner</a>
+                <a href="rewards.html" class="nav-link">Progress & Rewards</a>
+                <a href="answers.html" class="nav-link">Answer Analyzer</a>
+            </nav>
+            <div class="sidebar-bottom">Your personal learning companion ✨</div>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">YOUR LEARNING SPACE</p>
+                    <h1>Student Dashboard</h1>
+                </div>
+                <div class="level-chip">⭐ Level <span id="topLevel">1</span></div>
+            </header>
+
+            <section class="welcome">
+                <p class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</p>
+                <h2>Small steps. Better marks. Bigger goals.</h2>
+                <p>Understand your performance and build a smarter study routine.</p>
+                <a class="button button-light" href="subjects.html">Update my marks →</a>
+            </section>
+
+            <section class="stats-grid">
+                <article class="stat-card">
+                    <p>Average marks</p>
+                    <h2 id="averageStat">0%</h2>
+                    <span>Across your subjects</span>
+                </article>
+                <article class="stat-card">
+                    <p>Expected performance</p>
+                    <h2 id="predictionStat">--</h2>
+                    <span>Estimate based on entered marks</span>
+                </article>
+                <article class="stat-card">
+                    <p>Weak subjects</p>
+                    <h2 id="weakStat">0</h2>
+                    <span>Subjects below 60%</span>
+                </article>
+                <article class="stat-card">
+                    <p>Experience points</p>
+                    <h2 id="xpStat">0 XP</h2>
+                    <span>Earn points by completing tasks</span>
+                </article>
+            </section>
+
+            <section class="content-grid">
+                <article class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Performance overview</h2>
+                            <p>Your current subject marks</p>
+                        </div>
+                        <a href="subjects.html">Edit marks ↗</a>
+                    </div>
+                    <div id="dashboardChart" class="chart">
+                        <p class="empty-message">Add subject marks to see your chart.</p>
+                    </div>
+                </article>
+
+                <article class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Your next steps</h2>
+                            <p>Personalized learning guidance</p>
+                        </div>
+                    </div>
+                    <div id="dashboardAdvice">
+                        <p class="empty-message">Add your marks to receive study advice.</p>
+                    </div>
+                    <a class="button button-primary full-button" href="study.html">
+                        Open Study Planner
+                    </a>
+                </article>
+            </section>
+
+            <section class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Quick access</h2>
+                        <p>Choose a feature to continue</p>
+                    </div>
+                </div>
+                <div class="quick-links">
+                    <a href="subjects.html">📊 Subject Analysis</a>
+                    <a href="study.html">📚 Study Resources</a>
+                    <a href="rewards.html">🏆 My Achievements</a>
+                    <a href="answers.html">📝 Check Answer Copy</a>
+                </div>
+            </section>
+            <section class="panel focus-panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="eyebrow">FOCUS MODE</p>
+                        <h2>One session. One goal.</h2>
+                        <p>Put distractions aside and focus on learning.</p>
+                    </div>
+                    <span class="focus-icon">🎯</span>
+                </div>
+
+                <div class="focus-timer" id="focusTimer">00:00</div>
+
+                <div class="focus-settings">
+                    <div>
+                        <label for="focusMinutes">Study duration (minutes)</label>
+                        <input id="focusMinutes" type="number" min="1" max="180" value="25" placeholder="Enter minutes">
+                    </div>
+
+                    <div>
+                        <label for="focusGoal">What will you study?</label>
+                        <input id="focusGoal" type="text" placeholder="e.g. Revise Python loops">
+                    </div>
+                </div>
+
+                <div class="focus-controls">
+                    <button class="button button-primary" id="focusStart" type="button">
+                        ▶ Start
+                    </button>
+                    <button class="button" id="focusPause" type="button">
+                        Ⅱ Pause
+                    </button>
+                    <button class="button" id="focusReset" type="button">
+                        ↺ Reset
+                    </button>
+                </div>
+
+                <p id="focusMessage" class="small-note" aria-live="polite">
+                    Choose your duration and start studying.
+                </p>
+
+
+                <p id="focusMessage" class="small-note" aria-live="polite">
+                    Ready when you are. Your session starts when you press Start.
+                </p>
+            </section>
+
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learnly AI | Subject Analysis</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <h2 class="brand">🎓 Learnly <span>AI</span></h2>
+            <p class="sidebar-label">LEARNING SPACE</p>
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-link">Dashboard</a>
+                <a href="subjects.html" class="nav-link active">Subject Analysis</a>
+                <a href="study.html" class="nav-link">Study Planner</a>
+                <a href="rewards.html" class="nav-link">Progress & Rewards</a>
+                <a href="answers.html" class="nav-link">Answer Analyzer</a>
+            </nav>
+            <div class="sidebar-bottom">Every subject can improve 🌱</div>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">KNOW YOUR STRENGTHS</p>
+                    <h1>Subject Analysis</h1>
+                </div>
+            </header>
+
+            <section class="page-intro">
+                <h2>Turn your marks into a plan.</h2>
+                <p>Enter your latest marks to see your performance and find subjects that need extra practice.</p>
+            </section>
+
+            <section class="panel">
+                <h2>Add or update a subject</h2>
+                <form id="subjectForm" class="form-grid">
+                    <label>
+                        Subject name
+                        <input id="subjectName" type="text" placeholder="e.g. Mathematics" required>
+                    </label>
+                    <label>
+                        Marks obtained
+                        <input id="subjectMarks" type="number" min="0" step="0.5" placeholder="e.g. 72" required>
+                    </label>
+                    <label>
+                        Maximum marks
+                        <input id="subjectMax" type="number" min="1" step="0.5" value="100" required>
+                    </label>
+                    <button class="button button-primary" type="submit">Save subject</button>
+                </form>
+                <p class="small-note">Use the same subject name to update its marks.</p>
+            </section>
+
+            <section class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Your subjects</h2>
+                        <p>Delete or update a subject whenever you need.</p>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Subject</th>
+                                <th>Marks</th>
+                                <th>Percentage</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="subjectTable">
+                            <tr>
+                                <td colspan="5">No subjects added yet.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="panel">
+                <h2>What should I focus on?</h2>
+                <div id="subjectAdvice">
+                    <p class="empty-message">Your improvement suggestions will appear here.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

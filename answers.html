@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learnly AI | Answer Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <h2 class="brand">🎓 Learnly <span>AI</span></h2>
+            <p class="sidebar-label">LEARNING SPACE</p>
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-link">Dashboard</a>
+                <a href="subjects.html" class="nav-link">Subject Analysis</a>
+                <a href="study.html" class="nav-link">Study Planner</a>
+                <a href="rewards.html" class="nav-link">Progress & Rewards</a>
+                <a href="answers.html" class="nav-link active">Answer Analyzer</a>
+            </nav>
+            <div class="sidebar-bottom">Learn from every answer 📝</div>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">FEEDBACK THAT HELPS YOU GROW</p>
+                    <h1>Answer Copy Analyzer</h1>
+                </div>
+            </header>
+
+            <section class="page-intro">
+                <h2>Understand what you did well and what to improve.</h2>
+                <p>Upload a readable answer sheet, then enter the question and marking criteria to prepare feedback.</p>
+            </section>
+
+            <section class="panel">
+                <form id="answerForm">
+                    <div class="form-grid">
+                        <label>
+                            Subject
+                            <select id="answerSubject" required>
+                                <option value="">Choose a subject</option>
+                            </select>
+                        </label>
+                        <label>
+                            Question or topic
+                            <input id="answerQuestion" type="text" placeholder="e.g. Explain Newton's laws" required>
+                        </label>
+                        <label>
+                            Maximum marks
+                            <input id="answerMaxMarks" type="number" min="1" max="1000" value="10" required>
+                        </label>
+                        <label>
+                            Your estimated marks (optional)
+                            <input id="answerMarks" type="number" min="0" placeholder="e.g. 6">
+                        </label>
+                    </div>
+
+                    <label class="file-label">
+                        Upload answer copy
+                        <input id="answerFile" type="file" accept=".pdf,.png,.jpg,.jpeg,.txt" required>
+                    </label>
+                    <p id="fileInfo" class="small-note">Accepted formats: PDF, PNG, JPG, and TXT.</p>
+
+                    <label>
+                        Paste your answer text (recommended for this demo)
+                        <textarea id="answerText" rows="7"
+                            placeholder="Paste your written answer here so the demo can give basic feedback."></textarea>
+                    </label>
+
+                    <label>
+                        Key points or marking scheme (optional)
+                        <textarea id="markingScheme" rows="4"
+                            placeholder="List the key points expected in a good answer."></textarea>
+                    </label>
+
+                    <button class="button button-primary" type="submit">Review my answer</button>
+                </form>
+            </section>
+
+            <section class="panel">
+                <h2>Feedback report</h2>
+                <div id="answerFeedback">
+                    <p class="empty-message">Your feedback will appear here after you submit an answer.</p>
+                </div>
+            </section>
+
+            <p class="privacy-note">
+                Demo limitation: selecting a file does not read its contents. This version reviews pasted text using
+                simple rules, not a trained AI grader. Real PDF/image reading requires OCR or document extraction, and
+                more reliable marking requires a backend AI service. Do not upload confidential information.
+            </p>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

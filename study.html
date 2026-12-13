@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learnly AI | Study Planner</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <h2 class="brand">🎓 Learnly <span>AI</span></h2>
+            <p class="sidebar-label">LEARNING SPACE</p>
+            <nav class="sidebar-nav">
+                <a href="index.html" class="nav-link">Dashboard</a>
+                <a href="subjects.html" class="nav-link">Subject Analysis</a>
+                <a href="study.html" class="nav-link active">Study Planner</a>
+                <a href="rewards.html" class="nav-link">Progress & Rewards</a>
+                <a href="answers.html" class="nav-link">Answer Analyzer</a>
+            </nav>
+            <div class="sidebar-bottom">One task at a time 🎯</div>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow">YOUR PERSONAL STUDY COACH</p>
+                    <h1>Study Planner</h1>
+                </div>
+                <div class="level-chip">✨ <span id="studyXP">0 XP</span></div>
+            </header>
+
+            <section class="page-intro">
+                <h2>Make every study session count.</h2>
+                <p>Choose a weak subject, create a manageable task, and complete it to earn XP.</p>
+            </section>
+
+            <section class="panel">
+                <h2>Create a study task</h2>
+                <form id="taskForm" class="form-grid">
+                    <label>
+                        Task name
+                        <input id="taskName" type="text" placeholder="e.g. Practice 10 equations" required>
+                    </label>
+                    <label>
+                        Subject
+                        <select id="taskSubject" required>
+                            <option value="">Choose a subject</option>
+                        </select>
+                    </label>
+                    <label>
+                        Study date
+                        <input id="taskDate" type="date" required>
+                    </label>
+                    <button class="button button-primary" type="submit">Add task</button>
+                </form>
+            </section>
+
+            <section class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>My study tasks</h2>
+                        <p>Complete a task to earn 10 XP.</p>
+                    </div>
+                </div>
+                <div id="taskList">
+                    <p class="empty-message">No tasks yet. Create your first study task.</p>
+                </div>
+            </section>
+
+            <section class="panel">
+                <h2>Recommended learning resources</h2>
+                <p class="muted">Choose a subject to find learning materials online.</p>
+                <div class="form-grid">
+                    <label>
+                        Select subject
+                        <select id="resourceSubject">
+                            <option value="">Choose a subject</option>
+                        </select>
+                    </label>
+                    <button id="resourceButton" class="button button-primary" type="button">
+                        Find resources
+                    </button>
+                </div>
+                <div id="resourceResults" class="resource-grid">
+                    <p class="empty-message">Choose a subject to find useful resources.</p>
+                </div>
+            </section>
+
+            <section class="panel">
+                <h2>AI-generated practice idea</h2>
+                <p class="muted">This demo creates a practice activity based on your selected subject. It does not yet
+                    use a generative AI model.</p>
+                <div class="form-grid">
+                    <label>
+                        Subject for practice
+                        <select id="practiceSubject">
+                            <option value="">Choose a subject</option>
+                        </select>
+                    </label>
+                    <button id="practiceButton" class="button button-primary" type="button">
+                        Generate practice idea
+                    </button>
+                </div>
+                <div id="practiceResult" class="feedback-block"></div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
